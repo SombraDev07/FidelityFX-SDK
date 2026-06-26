@@ -31,7 +31,7 @@ function (CheckVulkanSDKVersion)
     # set the desired version
     set(vulkan_min_version "1.3.250")
 
-    if (${Vulkan_VERSION} VERSION_LESS ${vulkan_min_version})
+    if (DEFINED Vulkan_VERSION AND Vulkan_VERSION VERSION_LESS vulkan_min_version)
         message(FATAL_ERROR "Vulkan SDK ${vulkan_min_version} or above is required. Found Vulkan SDK ${Vulkan_VERSION}")
     endif()
 endfunction()
@@ -425,7 +425,7 @@ target_include_directories(ffx_backend_vk_${FFX_PLATFORM_NAME} PRIVATE ${FFX_SHA
 target_include_directories(ffx_backend_vk_${FFX_PLATFORM_NAME} PRIVATE "${FFX_SRC_BACKENDS_PATH}/shared")
 target_include_directories(ffx_backend_vk_${FFX_PLATFORM_NAME} PRIVATE ${FFX_PASS_SHADER_OUTPUT_PATH})
 
-target_link_libraries(ffx_backend_vk_${FFX_PLATFORM_NAME} "Vulkan::Vulkan")
+target_link_libraries(ffx_backend_vk_${FFX_PLATFORM_NAME} ${Vulkan_LIBRARIES})
 
 set_source_files_properties(${PRIVATE_SHADERS} PROPERTIES HEADER_FILE_ONLY TRUE)
 set_source_files_properties(${PUBLIC_SHADERS} PROPERTIES HEADER_FILE_ONLY TRUE)
